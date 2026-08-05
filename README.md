@@ -1,6 +1,6 @@
-# Vidhu Vinod — Portfolio Website ⚡
+# Vidhu Vinod — Product Designer & UI/UX Portfolio ⚡
 
-A neo-brutalist personal portfolio built with vanilla HTML, CSS, and JavaScript. No heavy frameworks, no build tools, no external bundlers — raw code with bold design choices.
+A neo-brutalist personal portfolio built with vanilla HTML, CSS, and JavaScript. Repositioned around product thinking, user research, wireframing, and UX decision reasoning.
 
 **Live Site:** [vidhuvinod.me](https://vidhuvinod.me)  
 **GitHub Repository:** [rockstarvidhu/portfolio](https://github.com/rockstarvidhu/portfolio)
@@ -9,44 +9,37 @@ A neo-brutalist personal portfolio built with vanilla HTML, CSS, and JavaScript.
 
 ## 👤 About Vidhu Vinod
 
-Final-year B.Tech CSE (Health Informatics) student at VIT Bhopal (CGPA: 8.22), based in Thrissur, Kerala 🇮🇳. Fullstack developer and AI/ML engineer passionate about building product-focused web platforms, intelligent pipelines, and user-centered design systems.
+Product Designer & UI/UX Engineer based in Thrissur, Kerala 🇮🇳 & VIT Bhopal. Passionate about solving real-world user problems, mapping intuitive user flows, and translating complex concepts into friction-free digital products.
 
-- **Frontend:** React, React Native, Vite, Tailwind CSS, HTML5, CSS3, JavaScript/TypeScript
-- **Backend & Cloud:** Node.js, Express.js, FastAPI, Supabase, Streamlit, Vercel
-- **AI / ML:** XGBoost, Random Forest, Graph Neural Networks (GNNs), Scikit-learn, SMOTE, Pandas, Claude & OpenAI APIs
-- **Design & Tools:** Figma, Adobe XD, Photoshop, Blender, Git/GitHub, ElevenLabs
+- **Product Design & UX:** Wireframing, User Flows, Information Architecture, Prototyping, User-Centered Design, Product Thinking
+- **Visual & UI Design:** Figma, Photoshop, Illustrator, Blender, Adobe XD, Design Systems, Micro-Interactions
+- **Engineering Stack:** React, TypeScript, Node.js, MongoDB, HTML5/CSS3, Python
 
 ---
 
-## 🚀 Projects Highlighted
+## 🚀 Hero UX Case Studies
 
-- 🗺️ **Planit** — Budget-aware outing planner for India built with React, Node.js, Google Places API, and Gemini. Live on Vercel.
-- 🕸️ **SentinelGraph** — Graph-based cross-channel money mule detection system using NetworkX, XGBoost, GNNs & FastAPI. (IntelliTrace 2026 Hackathon).
-- 🥊 **SparMate** — Combat sports sparring partner matchmaking mobile application using React Native & Supabase.
-- 🛡️ **Intrusion Detection System** — Network attack classification pipeline using the UNSW-NB15 dataset, XGBoost, SMOTE, and a Streamlit dashboard.
+- 🗺️ **Planit — Budget-Aware Outing Planner:** A complete UX case study solving cognitive overload in group trip planning. Focuses on progressive disclosure, location-first anchoring, budget prioritization, visual preference cards, and a racing mini-game wait-time delighter.
+- 🥊 **SparMate — Combat Sports Matchmaking:** A mobile product case study focused on athlete safety. Features 5-point safety vector filtering (location, weight class, experience, martial art, age) and Tinder-like swipe micro-interactions to minimize decision friction.
+
+---
+
+## 👑 Leadership & Impact
+
+- **Malayalam Club (Design Lead):** From a single Canva poster in 2024 to leading creative direction, event identities, posters, standees, and social media campaigns for club events.
+- **VITKULT (Design Lead):** Directed visual identity, banners, merchandise, and print media for VIT Bhopal's flagship cultural festival.
+- **TEDx VIT Bhopal (Core Design Member):** Maintained strict brand guideline compliance while creating speaker cards and stage collateral.
 
 ---
 
 ## 🎨 What is Neo-Brutalism?
 
-Neo-brutalism is a bold UI style inspired by brutalist architecture — raw, high-contrast, and unapologetically distinct. It rejects generic modern design trends in favor of:
+Neo-brutalism is a bold UI style inspired by brutalist architecture — raw, high-contrast, and unapologetically distinct:
 
 - **Thick black borders** — Hard, defined edges on interactive components.
-- **Flat, offset box shadows** — Solid block shadows (`box-shadow: 8px 8px 0 #000`) without soft gradients.
+- **Flat, offset box shadows** — Solid block shadows (`box-shadow: 8px 8px 0 #000`).
 - **Vibrant color palettes** — High-contrast yellows, cyans, pinks, and greens.
-- **Exposed layout structure** — Bold grid lines and visible design components.
 - **Playful, scrapbook aesthetics** — Paper tear section dividers, tape stickers, and animated highlights.
-
----
-
-## ✨ Key Design & Interactive Features
-
-- **Paper Tear Section Dividers** — Custom SVG torn paper edges with a parallax scroll effect and a sealing tape sticker.
-- **Scroll-Driven Text Highlights** — Dynamic text highlights that animate across words as you scroll into view.
-- **Interactive Journey Map** — Built with Leaflet.js and custom markers centered on academic and project milestones (Bhopal & Kerala).
-- **Matrix Scramble Effect** — Hero greeting character-scrambling animation.
-- **Falling SVG Icons** — Decorative tech icons around the hero avatar with simulated drop physics on scroll.
-- **Terminal Mode** — Visit [`/terminal.html`](https://vidhuvinod.me/terminal.html) for a command-line interactive resume with multiple themes, split panes, and an embedded Snake game.
 
 ---
 
@@ -54,7 +47,7 @@ Neo-brutalism is a bold UI style inspired by brutalist architecture — raw, hig
 
 ```
 .
-├── index.html          # Main portfolio page (Neo-Brutalist design)
+├── index.html          # Main portfolio page (Neo-Brutalist design & UX case studies)
 ├── neo-styles.css      # Core design system & styles for index.html
 ├── terminal.html       # Interactive terminal-style resume
 ├── styles.css          # Terminal mode styling
@@ -70,8 +63,6 @@ Neo-brutalism is a bold UI style inspired by brutalist architecture — raw, hig
 ---
 
 ## 🛠️ Running Locally
-
-No installation or build steps required! Simply serve static files:
 
 ```bash
 # Using Node serve
