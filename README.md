@@ -17,10 +17,10 @@ Product Designer & UI/UX Engineer based in Thrissur, Kerala 🇮🇳 & VIT Bhopa
 
 ---
 
-## 🚀 Hero UX Case Studies
+## 🚀 Featured Projects
 
-- 🗺️ **Planit — Budget-Aware Outing Planner:** A complete UX case study solving cognitive overload in group trip planning. Focuses on progressive disclosure, location-first anchoring, budget prioritization, visual preference cards, and a racing mini-game wait-time delighter.
-- 🥊 **SparMate — Combat Sports Matchmaking:** A mobile product case study focused on athlete safety. Features 5-point safety vector filtering (location, weight class, experience, martial art, age) and Tinder-like swipe micro-interactions to minimize decision friction.
+- 🗺️ **Planit — AI Budget-Aware Itinerary Planner:** An end-to-end product solving cognitive overload in group trip planning. Focuses on progressive disclosure, location-first anchoring, budget prioritization, visual preference cards, a racing mini-game wait-time delighter, and personalized recommendations.
+- 🥊 **SparMate — Combat Sports Matchmaking Platform:** An end-to-end product focused on athlete safety and matchmaking. Features 5-point safety vector filtering (location, weight class, experience, martial art, age) and gesture-driven swipe interactions to minimize decision friction.
 
 ---
 
