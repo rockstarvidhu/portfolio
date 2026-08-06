@@ -2046,10 +2046,12 @@ body[data-theme="dark"] .stat-number {
 
 .map-pirate-overlay {
   position: absolute;
-  bottom: -60px;
-  left: -13px;
-  width: 200px;
+  bottom: 10px;
+  left: 10px;
+  width: 180px;
   height: auto;
+  aspect-ratio: 480 / 600;
+  object-fit: contain;
   z-index: 1000;
   pointer-events: none;
   background: transparent !important;
