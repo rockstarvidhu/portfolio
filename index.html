@@ -41,11 +41,6 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'">
     <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=Space+Mono:wght@400;700&family=Caveat:wght@400;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-
-    <!-- External JavaScript -->
-    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-
     <!-- Structured Data -->
     <script type="application/ld+json">
     {
@@ -457,7 +452,10 @@
                         <span class="tag"><i class="fas fa-heartbeat"></i> Health Tech UX</span>
                     </div>
                 </div>
-            </div>        <section class="section" id="projects">
+            </div>
+        </section>
+
+        <section class="section" id="projects">
             <h2 class="section-title">FEATURED PROJECTS</h2>
             
             <!-- PROJECT 1: PLANIT -->
@@ -892,9 +890,11 @@
 
         window.addEventListener('load', () => {
             const loader = document.querySelector('.loader-overlay');
-            setTimeout(() => {
-                loader.classList.add('hidden');
-            }, 1200);
+            if (loader) {
+                setTimeout(() => {
+                    loader.classList.add('hidden');
+                }, 150);
+            }
         });
 
         let photoTilted = false;
@@ -1144,19 +1144,23 @@
                 }
             });
             lastScroll = currentScroll;
-        });
+        }, { passive: true });
 
         const observer = new IntersectionObserver((entries) => {
             entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('fade-in'); });
-        }, { threshold: 0.1, rootMargin: '0px 0px -100px 0px' });
+        }, { threshold: 0.05, rootMargin: '200px 0px 100px 0px' });
 
-        document.querySelectorAll('.section, .timeline-item, .skill-box').forEach(el => observer.observe(el));
+        document.querySelectorAll('.section, .timeline-item, .skill-box').forEach(el => {
+            el.classList.add('fade-in');
+            observer.observe(el);
+        });
 
         const greetingElement = document.getElementById('hero-greeting');
         const finalText = 'Hi there! 👋';
         const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*';
 
         function matrixTypingEffect() {
+            if (!greetingElement) return;
             let iterations = 0;
             const interval = setInterval(() => {
                 greetingElement.textContent = finalText.split('').map((char, index) => {
@@ -1168,67 +1172,116 @@
                 iterations += 1/3;
             }, 50);
         }
-        setTimeout(matrixTypingEffect, 500);
+        setTimeout(matrixTypingEffect, 300);
 
-        // Journey Map — Kerala & Bhopal
-        const initialView = { center: [22, 80], zoom: 4 };
-        const map = L.map('journey-map', { center: initialView.center, zoom: initialView.zoom, scrollWheelZoom: false, zoomControl: true });
-
-        L.tileLayer('https://watercolormaps.collection.cooperhewitt.org/tile/watercolor/{z}/{x}/{y}.jpg', {
-            attribution: '© Stamen Design, © OpenStreetMap contributors', maxZoom: 16
-        }).addTo(map);
-
-        L.Control.Home = L.Control.extend({
-            onAdd: function(map) {
-                const container = L.DomUtil.create('div', 'leaflet-bar leaflet-control leaflet-control-home');
-                const link = L.DomUtil.create('a', '', container);
-                link.href = '#'; link.title = 'Reset map view'; link.innerHTML = '<i class="fas fa-home"></i>';
-                L.DomEvent.on(link, 'click', function(e) { e.preventDefault(); map.setView(initialView.center, initialView.zoom); });
-                return container;
-            }
-        });
-        new L.Control.Home({ position: 'topright' }).addTo(map);
-
-        const locations = [
-            {
-                coords: [10.5276, 76.2144], country: 'India',
-                companies: [{ city: 'Thrissur, Kerala', company: 'Home', period: 'Born & raised', role: 'Full-time Keralite 🌴' }]
-            },
-            {
-                coords: [23.2599, 77.4126], country: 'Bhopal',
-                companies: [{ city: 'Bhopal, MP', company: 'VIT Bhopal University', period: '2023 – Present', role: 'B.Tech CSE (Health Informatics)' }]
-            }
-        ];
-
+        // Journey Map — Dynamic Lazy Loading of Leaflet
+        let mapInitialized = false;
+        let map = null;
         const markers = {};
-        locations.forEach(location => {
-            const isCurrent = location.country === 'Bhopal';
-            const markerIcon = L.divIcon({
-                className: isCurrent ? 'neo-marker neo-marker-current' : 'neo-marker',
-                html: `<div class="neo-marker-label ${isCurrent ? 'neo-marker-label-current' : ''}">${location.country}</div><div class="neo-marker-pin ${isCurrent ? 'neo-marker-pin-current' : ''}"></div>`,
-                iconSize: isCurrent ? [35, 35] : [30, 30],
-                iconAnchor: isCurrent ? [17.5, 50] : [15, 45],
-                popupAnchor: [0, isCurrent ? -50 : -45]
+        const initialView = { center: [22, 80], zoom: 4 };
+
+        function initJourneyMap() {
+            if (mapInitialized || typeof L === 'undefined') return;
+            mapInitialized = true;
+            const mapContainer = document.getElementById('journey-map');
+            if (!mapContainer) return;
+
+            map = L.map('journey-map', { center: initialView.center, zoom: initialView.zoom, scrollWheelZoom: false, zoomControl: true });
+
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                attribution: '© OpenStreetMap contributors', maxZoom: 16
+            }).addTo(map);
+
+            L.Control.Home = L.Control.extend({
+                onAdd: function(map) {
+                    const container = L.DomUtil.create('div', 'leaflet-bar leaflet-control leaflet-control-home');
+                    const link = L.DomUtil.create('a', '', container);
+                    link.href = '#'; link.title = 'Reset map view'; link.innerHTML = '<i class="fas fa-home"></i>';
+                    L.DomEvent.on(link, 'click', function(e) { e.preventDefault(); map.setView(initialView.center, initialView.zoom); });
+                    return container;
+                }
             });
-            let popupContent = `<div class="map-popup"><div class="map-popup-country">${location.country}</div>`;
-            location.companies.forEach((company, index) => {
-                if (index > 0) popupContent += `<div class="map-popup-divider"></div>`;
-                popupContent += `<div class="map-popup-company"><strong>${company.company}</strong><span>${company.role}</span><small>${company.city}</small><small>${company.period}</small></div>`;
+            new L.Control.Home({ position: 'topright' }).addTo(map);
+
+            const locations = [
+                {
+                    coords: [10.5276, 76.2144], country: 'India',
+                    companies: [{ city: 'Thrissur, Kerala', company: 'Home', period: 'Born & raised', role: 'Full-time Keralite 🌴' }]
+                },
+                {
+                    coords: [23.2599, 77.4126], country: 'Bhopal',
+                    companies: [{ city: 'Bhopal, MP', company: 'VIT Bhopal University', period: '2023 – Present', role: 'B.Tech CSE (Health Informatics)' }]
+                }
+            ];
+
+            locations.forEach(location => {
+                const isCurrent = location.country === 'Bhopal';
+                const markerIcon = L.divIcon({
+                    className: isCurrent ? 'neo-marker neo-marker-current' : 'neo-marker',
+                    html: `<div class="neo-marker-label ${isCurrent ? 'neo-marker-label-current' : ''}">${location.country}</div><div class="neo-marker-pin ${isCurrent ? 'neo-marker-pin-current' : ''}"></div>`,
+                    iconSize: isCurrent ? [35, 35] : [30, 30],
+                    iconAnchor: isCurrent ? [17.5, 50] : [15, 45],
+                    popupAnchor: [0, isCurrent ? -50 : -45]
+                });
+                let popupContent = `<div class="map-popup"><div class="map-popup-country">${location.country}</div>`;
+                location.companies.forEach((company, index) => {
+                    if (index > 0) popupContent += `<div class="map-popup-divider"></div>`;
+                    popupContent += `<div class="map-popup-company"><strong>${company.company}</strong><span>${company.role}</span><small>${company.city}</small><small>${company.period}</small></div>`;
+                });
+                popupContent += `</div>`;
+                const marker = L.marker(location.coords, { icon: markerIcon }).addTo(map);
+                marker.bindPopup(popupContent);
+                markers[location.country] = marker;
             });
-            popupContent += `</div>`;
-            const marker = L.marker(location.coords, { icon: markerIcon }).addTo(map);
-            marker.bindPopup(popupContent);
-            markers[location.country] = marker;
-        });
+        }
+
+        function loadLeafletAndInitMap() {
+            if (mapInitialized) return;
+            if (typeof L !== 'undefined') {
+                initJourneyMap();
+                return;
+            }
+            if (!document.getElementById('leaflet-css')) {
+                const css = document.createElement('link');
+                css.id = 'leaflet-css';
+                css.rel = 'stylesheet';
+                css.href = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';
+                document.head.appendChild(css);
+            }
+            const script = document.createElement('script');
+            script.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
+            script.async = true;
+            script.onload = initJourneyMap;
+            document.head.appendChild(script);
+        }
+
+        const journeyTarget = document.getElementById('experience') || document.getElementById('journey-map');
+        if (journeyTarget && 'IntersectionObserver' in window) {
+            const mapObserver = new IntersectionObserver((entries) => {
+                if (entries.some(entry => entry.isIntersecting)) {
+                    loadLeafletAndInitMap();
+                    mapObserver.disconnect();
+                }
+            }, { rootMargin: '300px 0px' });
+            mapObserver.observe(journeyTarget);
+        } else {
+            setTimeout(loadLeafletAndInitMap, 1500);
+        }
 
         document.querySelectorAll('.timeline-item-flat').forEach(item => {
             item.addEventListener('click', () => {
+                loadLeafletAndInitMap();
                 const country = item.getAttribute('data-country');
-                const marker = markers[country] || markers['Bhopal'];
-                if (marker) {
-                    map.setView(marker.getLatLng(), 6, { animate: true, duration: 1 });
-                    setTimeout(() => marker.openPopup(), 500);
+                function focusMarker(attempts) {
+                    const marker = markers[country] || markers['Bhopal'];
+                    if (marker && map) {
+                        map.setView(marker.getLatLng(), 6, { animate: true, duration: 1 });
+                        setTimeout(() => marker.openPopup(), 400);
+                    } else if (attempts > 0) {
+                        setTimeout(() => focusMarker(attempts - 1), 100);
+                    }
                 }
+                focusMarker(20);
             });
         });
 
@@ -1236,6 +1289,7 @@
         const checkpoints = document.querySelectorAll('.checkpoint');
 
         function updateProgressBar() {
+            if (!progressBarFill) return;
             const windowHeight = window.innerHeight;
             const documentHeight = document.documentElement.scrollHeight - windowHeight;
             const scrolled = window.scrollY;

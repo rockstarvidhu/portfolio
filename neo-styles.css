@@ -509,12 +509,11 @@ body[data-theme="dark"] {
 }
 
 .section, .timeline-item, .skill-box {
-  opacity: 0;
-  animation: none;
+  opacity: 1;
 }
 
 .section.fade-in, .timeline-item.fade-in, .skill-box.fade-in {
-  animation: fadeInUp 0.6s ease forwards;
+  animation: fadeInUp 0.5s ease;
 }
 
 .theme-toggle {
@@ -2062,9 +2061,8 @@ body[data-theme="dark"] .stat-number {
 }
 
 .lazy-gallery-img {
-  opacity: 0;
-  transition: opacity 0.4s ease-in-out;
-  will-change: opacity;
+  opacity: 1;
+  transition: opacity 0.3s ease-in-out;
 }
 
 .lazy-gallery-img.loaded {
