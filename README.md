@@ -27,7 +27,7 @@ Product Designer & UI/UX Engineer based in Thrissur, Kerala 🇮🇳 & VIT Bhopa
 ## 👑 Leadership & Impact
 
 - **Malayalam Club (Design Lead):** From a single Canva poster in 2024 to leading creative direction, event identities, posters, standees, and social media campaigns for club events.
-- **VITKULT (Design Lead):** Directed visual identity, banners, merchandise, and print media for VIT Bhopal's flagship cultural festival.
+- **VITKULT (Design Lead):** Led visual identity and creative direction for VITKULT, one of VIT Bhopal's student clubs. Designed posters, social media campaigns, event branding, banners, standees, merchandise, and promotional assets.
 - **TEDx VIT Bhopal (Core Design Member):** Maintained strict brand guideline compliance while creating speaker cards and stage collateral.
 
 ---
