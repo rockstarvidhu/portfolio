@@ -2052,6 +2052,21 @@ body[data-theme="dark"] .stat-number {
   height: auto;
   z-index: 1000;
   pointer-events: none;
+  background: transparent !important;
+  box-shadow: none !important;
+  border: none !important;
+  filter: none !important;
+  mix-blend-mode: normal !important;
+}
+
+.lazy-gallery-img {
+  opacity: 0;
+  transition: opacity 0.4s ease-in-out;
+  will-change: opacity;
+}
+
+.lazy-gallery-img.loaded {
+  opacity: 1;
 }
 
 /* Leaflet popup styling */
@@ -2988,26 +3003,7 @@ body[data-theme="dark"] .contact-card i {
   opacity: 0.7;
 }
 
-.footer-terminal-link-compact {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.5rem 1rem;
-  background: var(--cyan);
-  color: var(--text);
-  text-decoration: none;
-  border: var(--border-width) solid var(--border);
-  border-radius: 6px;
-  box-shadow: 3px 3px 0 0 var(--border);
-  font-weight: 600;
-  font-size: 0.85rem;
-  transition: all 0.2s ease;
-}
 
-.footer-terminal-link-compact:hover {
-  transform: translate(3px, 3px);
-  box-shadow: 0 0 0 var(--border);
-}
 
 body[data-theme="dark"] .footer-nav-compact a:hover {
   color: var(--secondary);

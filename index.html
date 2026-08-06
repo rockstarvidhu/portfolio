@@ -554,7 +554,7 @@
                             <p style="font-size: 0.95rem; margin-bottom: 16px; line-height: 1.5; color: var(--text);">
                                 Instead of overwhelming users with many fields, the onboarding starts by asking only for the destination.
                             </p>
-                            <img src="image/location.png" alt="Choose Your Destination Screen" style="width: 100%; border: 3px solid var(--border); border-radius: 6px; box-shadow: 3px 3px 0 var(--border); display: block;" loading="lazy">
+                            <img src="image/location.png" alt="Choose Your Destination Screen" class="lazy-gallery-img" style="width: 100%; border: 3px solid var(--border); border-radius: 6px; box-shadow: 3px 3px 0 var(--border); display: block;" loading="lazy" decoding="async">
                         </div>
 
                         <!-- 2. Define the Budget -->
@@ -563,7 +563,7 @@
                             <p style="font-size: 0.95rem; margin-bottom: 16px; line-height: 1.5; color: var(--text);">
                                 Budget is collected before recommendations are generated so unrealistic options are filtered immediately.
                             </p>
-                            <img src="image/budget.png" alt="Define the Budget Screen" style="width: 100%; border: 3px solid var(--border); border-radius: 6px; box-shadow: 3px 3px 0 var(--border); display: block;" loading="lazy">
+                            <img src="image/budget.png" alt="Define the Budget Screen" class="lazy-gallery-img" style="width: 100%; border: 3px solid var(--border); border-radius: 6px; box-shadow: 3px 3px 0 var(--border); display: block;" loading="lazy" decoding="async">
                         </div>
 
                         <!-- 3. Personalize the Experience -->
@@ -572,7 +572,7 @@
                             <p style="font-size: 0.95rem; margin-bottom: 16px; line-height: 1.5; color: var(--text);">
                                 Category-based preference selection is faster and more intuitive than long forms.
                             </p>
-                            <img src="image/preference selection.png" alt="Personalize the Experience Screen" style="width: 100%; border: 3px solid var(--border); border-radius: 6px; box-shadow: 3px 3px 0 var(--border); display: block;" loading="lazy">
+                            <img src="image/preference selection.png" alt="Personalize the Experience Screen" class="lazy-gallery-img" style="width: 100%; border: 3px solid var(--border); border-radius: 6px; box-shadow: 3px 3px 0 var(--border); display: block;" loading="lazy" decoding="async">
                         </div>
 
                         <!-- 4. Making Waiting Enjoyable -->
@@ -581,7 +581,7 @@
                             <p style="font-size: 0.95rem; margin-bottom: 16px; line-height: 1.5; color: var(--text);">
                                 AI generation naturally takes a few seconds. Instead of using a traditional loading spinner, Planit presents a small racing mini-game to keep users engaged while the itinerary is generated.
                             </p>
-                            <img src="image/racing mini game.png" alt="Racing Mini-Game Screen" style="width: 100%; border: 3px solid var(--border); border-radius: 6px; box-shadow: 3px 3px 0 var(--border); display: block;" loading="lazy">
+                            <img src="image/racing mini game.png" alt="Racing Mini-Game Screen" class="lazy-gallery-img" style="width: 100%; border: 3px solid var(--border); border-radius: 6px; box-shadow: 3px 3px 0 var(--border); display: block;" loading="lazy" decoding="async">
                         </div>
 
                         <!-- 5. Personalized Recommendations -->
@@ -590,7 +590,7 @@
                             <p style="font-size: 0.95rem; margin-bottom: 16px; line-height: 1.5; color: var(--text);">
                                 The generated itineraries include estimated costs, ratings, travel distance and budget compatibility so users can compare options quickly.
                             </p>
-                            <img src="image/generated itinerary.png" alt="Generated Itinerary Screen" style="width: 100%; border: 3px solid var(--border); border-radius: 6px; box-shadow: 3px 3px 0 var(--border); display: block;" loading="lazy">
+                            <img src="image/generated itinerary.png" alt="Generated Itinerary Screen" class="lazy-gallery-img" style="width: 100%; border: 3px solid var(--border); border-radius: 6px; box-shadow: 3px 3px 0 var(--border); display: block;" loading="lazy" decoding="async">
                         </div>
                     </div>
                 </div>
@@ -876,11 +876,8 @@
                         </a>
                     </div>
                 </div>
-                <div class="footer-bottom-compact">
+                <div class="footer-bottom-compact" style="justify-content: center; text-align: center;">
                     <span>© 2025 Vidhu Vinod</span>
-                    <a href="terminal.html" class="footer-terminal-link-compact">
-                        <i class="fas fa-terminal"></i> Terminal
-                    </a>
                 </div>
             </div>
         </footer>
@@ -1266,8 +1263,31 @@
             });
         });
 
-        window.addEventListener('scroll', updateProgressBar);
-        window.addEventListener('resize', updateProgressBar);
+        // Lazy Gallery Image Fade-In Observer
+        if ('IntersectionObserver' in window) {
+            const imgObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const img = entry.target;
+                        if (img.complete) {
+                            img.classList.add('loaded');
+                        } else {
+                            img.onload = () => img.classList.add('loaded');
+                        }
+                        observer.unobserve(img);
+                    }
+                });
+            }, { rootMargin: '200px 0px' });
+            document.querySelectorAll('.lazy-gallery-img').forEach(img => {
+                if (img.complete) img.classList.add('loaded');
+                else imgObserver.observe(img);
+            });
+        } else {
+            document.querySelectorAll('.lazy-gallery-img').forEach(img => img.classList.add('loaded'));
+        }
+
+        window.addEventListener('scroll', updateProgressBar, { passive: true });
+        window.addEventListener('resize', updateProgressBar, { passive: true });
         updateProgressBar();
     </script>
 </body>
