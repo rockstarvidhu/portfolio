@@ -1,0 +1,59 @@
+#work,.lens,.piece{position:relative;background:#000;color:white}
+#work{outline:none;--edge:5vw;z-index:2}
+.lens{overflow:clip}
+.rail{position:relative}
+.piece{height:100svh;min-height:390px;overflow:hidden;isolation:isolate}
+.crossing{height:236svh}
+.crossing .lens{position:sticky;top:0;height:100svh}
+.crossing .rail{display:flex;transform:translateX(var(--slide))}
+.crossing .piece{flex:0 0 100%}
+.art{position:absolute;inset:7% 0 12%;transform:translateX(var(--drift,0));mask-image:linear-gradient(transparent,#000 16%,#000 76%,transparent)}
+.art img,.trail{position:absolute;width:100%;height:100%}
+.rove .art img{filter:brightness(1.8)}
+.trail{fill:none;stroke:white;stroke-width:.6}
+.trail path{stroke-dasharray:1;stroke-dashoffset:var(--route,0)}
+.trail circle:first-of-type{fill:white}
+.yugma .art{inset:6% 0 10%;mask-image:linear-gradient(transparent,#000 24%,#000 75%,transparent)}
+.yugma .art img{object-fit:cover;object-position:65% 56%;mask-image:linear-gradient(90deg,transparent 43%,#000 64%,#000 96%,transparent)}
+.piece h3{margin:0;position:absolute;left:var(--edge);top:23%;width:min(43vw,74svh);height:clamp(80px,18vw,31svh)}
+.piece h3 svg{width:100%;height:100%;fill:white}
+.yugma h3{width:min(51vw,86svh);height:min(14vw,26svh);top:32%}
+.directory,.credit{position:absolute;display:flex;align-items:center;justify-content:space-between;left:var(--edge);right:var(--edge)}
+.directory{top:4%;pointer-events:none}
+.directory h2,.piece small{margin:0;font:500 clamp(11px,1vw,16px)/1.2 monospace;text-transform:uppercase;letter-spacing:.05em}
+.directory div{display:none;pointer-events:auto;gap:2vw}
+.crossing .directory div{display:flex}
+#work button{background:none;border:0;border-bottom:1px solid transparent;color:white;padding:9px 0;cursor:pointer;font:500 clamp(15px,1.25vw,24px)/1 Arial,sans-serif;letter-spacing:-.035em}
+#work button:is(:hover,[aria-current=true],:focus-visible),#work .credit button{border-color:white;outline-color:white}
+.credit{bottom:6%;align-items:end}
+.credit p{margin:.32em 0 0;font-size:clamp(21px,2.35vw,50px);letter-spacing:-.055em;line-height:1}
+.credit span{display:inline-block;margin-left:1em;transition:transform .24s}
+.credit button:hover span{transform:translate(3px,-3px)}
+#work dialog{padding:clamp(20px,4vw,64px);background:#000;color:white;border:1px solid #555;width:min(90vw,820px);max-height:85svh;overscroll-behavior:contain}
+#work dialog::backdrop{background:#000c}
+#work form{display:flex;align-items:center;justify-content:space-between}
+#work strong{font-size:32px;letter-spacing:-.06em}
+#work dialog p{font-size:clamp(18px,2vw,26px);line-height:1.28;letter-spacing:-.025em}
+#work dialog img{width:100%;display:block;margin-top:1em}
+html:has(dialog[open]){overflow:hidden}
+@media(max-aspect-ratio:1/1){
+ #work{--edge:6vw}
+ .piece h3,.yugma h3{width:75%;height:32vw;top:14%}
+ .yugma h3{height:21vw;top:8%}
+ .art,.yugma .art{inset:17% 0 20%}
+ .rove .art{left:-68%;right:-9%;top:22%}
+ .yugma .art img{object-position:77% center;mask-image:linear-gradient(90deg,transparent,#000 14%)}
+ .credit{flex-direction:column;align-items:start;gap:1em;bottom:5%}
+ .credit p{font-size:clamp(24px,6.4vw,38px);max-width:16em}
+}
+@media(prefers-reduced-motion:reduce){.credit span{transition:none}}
+#work{background:transparent}
+/* Keep both anchor positions intact. The extra space is only for native sticky travel. */
+html{background:#000;overscroll-behavior-y:none}
+#top.immersive+#about,#top.immersive~#work{display:flow-root}
+#top.immersive+#about .runway{height:300svh;margin:-100svh 0}
+#top.immersive+#about .sheet,#top.immersive~#work .lens{position:sticky;top:0}
+#top.immersive~#work .runway{height:300svh;margin-top:-100svh}
+#top.immersive~#work.crossing .runway{height:336svh}
+.crossing .rail,.crossing .art{will-change:transform}
+#top.immersive~#work .lens{background-color:#000}

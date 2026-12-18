@@ -1,0 +1,66 @@
+@font-face{font-family:Manrope;src:url("assets/yugma/manrope.woff2") format("woff2");font-weight:200 800;font-display:swap}
+#yugma-info{--in:5vw;--bar:clamp(70px,10svh,100px);font:16px Manrope,Arial,sans-serif}
+#yugma-info [hidden]{display:none}
+#yugma-info button{appearance:none;padding:0;border:none;cursor:pointer;color:white;background:none;font:inherit}
+#yugma-info :focus-visible{outline:2px solid white;outline-offset:4px}
+.ybar,.yend,.yline,.ylanguages{display:flex;align-items:center;justify-content:space-between}
+.ybar{position:sticky;top:0;height:var(--bar);z-index:3;padding:0 var(--in);background:black}
+#yugma-info .ybar h2{position:absolute;left:50%;transform:translateX(-50%);margin:0;font-size:16px}
+#yugma-info .ybar .full-logo{display:block;width:clamp(136px,13vw,230px);margin:0}
+.ybar button,.ybar a,.yend>*{display:inline-flex;gap:.6em;align-items:center;min-height:44px;letter-spacing:-.035em}
+.ybar a:hover,.ybar button:hover,.yend>*:hover{text-decoration:underline;text-underline-offset:5px}
+.yjournal{margin:0 var(--in)}
+.yjournal small,.yline,.yguest figcaption{font:clamp(11px,.95vw,16px)/1.3 monospace;text-transform:uppercase;letter-spacing:.04em}
+.yjournal p{font:400 clamp(17px,1.5vw,29px)/1.45 Manrope,Arial,sans-serif;letter-spacing:-.019em;margin:0;max-width:38ch}
+.ycollection{display:grid;grid-template-columns:55% 45%;grid-template-rows:auto auto auto;align-content:center;gap:4.2svh 0;min-height:calc(100dvh - var(--bar));padding:3svh 0 7svh}
+.yintro{align-self:end}
+.yintro p{margin-top:1.25em}
+.ychoices{display:flex;flex-direction:column;align-items:start;align-self:center}
+#yugma-info .ychoices button{position:relative;text-align:left;min-height:44px;font:420 min(4.75vw,8.2svh)/1.18 Manrope,Arial,sans-serif;letter-spacing:-.043em}
+#yugma-info .ychoices [aria-pressed=true]{font-weight:555;padding-left:.56em}
+.ychoices [aria-pressed=true]::before{content:'';position:absolute;left:0;top:50%;width:.27em;height:.27em;background:white;transform:translateY(-50%) rotate(45deg);clip-path:polygon(0 0,50% 22%,100% 0,78% 50%,100% 100%,50% 78%,0 100%,22% 50%)}
+.ychoices button:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.08em}
+.ycover{grid-column:2;grid-row:1/4;display:grid;align-items:center;justify-items:center;max-height:78svh;align-self:center}
+.ycover img{display:block;width:100%;height:76svh;object-fit:contain;max-width:100%;min-width:0}
+.ycaption{align-self:start}
+.ycaption a,.ywords a{display:inline-flex;align-items:center;gap:10px;min-height:44px;border-bottom:1px solid;margin-top:1em;letter-spacing:-.025em}
+.ycaption p{max-width:34ch;font-size:clamp(16px,1.28vw,23px)}
+.yfilm,.yguest,.yend{border-top:1px solid #ffffff45}
+.yfilm{padding:7svh 0 12svh}
+.ycolumns{display:grid;align-items:center;grid-template-columns:55% 45%;margin:7svh 0 6svh}
+.yjournal h3{font:440 6.9vw/1.04 Manrope,Arial,sans-serif;letter-spacing:-.048em;margin:0}
+.yjournal h3 i{font-weight:320;font-style:normal}
+.ycolumns h3{max-width:8em}
+.ylanguages{justify-content:center;gap:2.6vw;margin-bottom:1.4em}
+.ylanguages button{min-height:44px}
+.ylanguages [aria-pressed=true],.ylanguages button:hover{text-decoration:underline;text-underline-offset:7px}
+#yugma-info .yplayer{aspect-ratio:16/9;width:min(100%,116svh,1300px);height:auto;margin:auto;display:block;max-width:none}
+.yguest{display:grid;grid-template-columns:55% 45%;align-items:center;min-height:calc(100dvh - var(--bar));padding:7svh 0}
+.ywords h3{margin:.34em 0}
+.yguest figure{margin:0;justify-self:center}
+#yugma-info .yguest video{width:min(33vw,33svh);height:auto;display:block}
+.yguest figcaption{text-align:center;margin-top:1.4em}
+.yend{padding:3svh 0}
+@media(max-aspect-ratio:1/1),(max-width:760px){
+ #yugma-info{--in:6vw;--bar:68px}
+ .ybar,.yend,.ylanguages{font-size:14px}
+ .ybar{padding:0 4vw}
+ #yugma-info .ybar .full-logo{width:24vw}
+ .ycollection{grid-template-columns:1fr;gap:26px;padding:32px 0 60px}
+ .yintro p,.yjournal p{max-width:42ch}
+ .ychoices{flex-direction:row;flex-wrap:wrap;gap:0 5vw;justify-content:center}
+ #yugma-info .ychoices button{font-size:4.6vw;letter-spacing:-.03em}
+ #yugma-info .ychoices [aria-pressed=true]{padding:0;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
+ .ychoices [aria-pressed=true]::before{display:none}
+ .ycover{grid-column:auto;grid-row:auto}
+ .ycover img{height:min(57svh,111vw)}
+ .ycaption{text-align:center}.ycaption p{margin:auto}
+ .yline span{letter-spacing:0}
+ .ycolumns,.yguest{grid-template-columns:1fr;gap:26px;margin:0}
+ .ycolumns{margin:35px 0 24px}.yjournal h3{font-size:12vw}
+ .ylanguages{gap:4.4vw}
+ .yfilm,.yguest{padding:50px 0}
+ #yugma-info .yguest video{width:min(70vw,38svh)}
+}
+@media(max-width:369px){.ybar,.ylanguages{font-size:12px}.yline,.yline small{font-size:10px}}
+@media(max-height:540px) and (orientation:landscape){.ycollection{grid-template-columns:53% 47%}.ycover img{height:72svh}.yintro p,.ycaption p{max-width:32ch}}

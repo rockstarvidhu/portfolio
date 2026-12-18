@@ -1,0 +1,54 @@
+#contact{position:relative;display:flow-root;isolation:isolate;z-index:3;outline:none;color:white;pointer-events:none}
+.final-stage{height:100svh;min-height:360px;position:relative;overflow:hidden;background:#000;isolation:isolate;--pad:5vw;pointer-events:auto}
+.shutter{position:absolute;left:0;right:0;height:calc(50% + 1px);background:black;z-index:-1}
+.north{top:0}.south{bottom:0}
+.salutation{position:absolute;inset:0;pointer-events:none}
+:is(#contact-title,.return-title){position:absolute;left:50%;top:46%;translate:-50% -50%;display:flex;align-items:center;justify-content:space-between;width:min(91vw,152svh);margin:0}
+:is(#contact-title,.return-title) svg{width:46.8%;height:auto;fill:white;stroke:white;stroke-width:28;stroke-linejoin:round;overflow:visible}
+:is(#contact-title,.return-title) svg+svg{width:47.8%}
+.end-nav,.signoff{position:absolute;left:var(--pad);right:var(--pad);display:flex;align-items:center;justify-content:space-between;font:500 clamp(15px,1.25vw,22px)/1 Arial,sans-serif;letter-spacing:-.04em}
+.end-nav{top:4%}.signoff{bottom:4%}
+.end-nav a,.signoff a{display:flex;align-items:center;min-height:44px;gap:.55em}
+.initials{font-size:1.9em;letter-spacing:-.11em;font-weight:900}
+.signoff>span{font:500 clamp(11px,.95vw,17px)/1.2 monospace;letter-spacing:.05em;text-transform:uppercase}
+.address{position:absolute;left:50%;translate:-50% -50%;top:82%;display:flex;align-items:center;gap:.3em;white-space:nowrap;font:400 clamp(22px,min(3.2vw,5.4svh),68px)/1.2 Arial,sans-serif;letter-spacing:-.055em}
+.address a{position:relative;display:flex;align-items:center;min-height:44px}
+.address a::after{content:'';position:absolute;inset:auto 0 0;height:1px;background:white;transform-origin:left;transform:scaleX(0)}
+.address button{border:0;background:none;border-radius:50%;padding:0;width:44px;height:44px;color:white;cursor:pointer}
+.address button svg{vertical-align:middle}
+.address button:hover,.address button:focus-visible{background:#222}
+#contact :focus-visible{outline:2px solid white;outline-offset:4px}
+.address [role=status]{position:absolute;top:calc(100% + 5px);width:100%;text-align:center;font:13px/1.1 Arial,sans-serif;letter-spacing:0}
+#contact a:hover::after,#contact a:focus-visible::after{transform:scaleX(1)}
+@media(prefers-reduced-motion:no-preference){
+ .address a::after,.back span,.signoff a span{transition:transform .3s}
+ .back:hover span{transform:translateY(-4px)}.signoff a:hover span{transform:translate(3px,-3px)}
+ /* Extend the existing native sticky travel beneath the closing shutters.
+    Offset the extra height so the final viewport is the end of the page. */
+ #top.immersive~#work{margin-bottom:-100svh}
+ #top.immersive~#work.crossing{height:586svh}
+ #top.immersive~#work.crossing .runway{height:686svh}
+ #top.immersive~#work:not(.crossing) .runway{height:652svh}
+ #top.immersive~#work:not(.crossing) .rail::after{height:221svh}
+ #top.immersive~#contact .final-track{height:200svh;margin-top:-100svh}
+ #top.immersive~#contact .final-stage{position:sticky;top:0;background:transparent;pointer-events:none}
+ #top.immersive~#contact .final-stage.arrived{pointer-events:auto}
+}
+@media(max-aspect-ratio:1/1){
+ .final-stage{--pad:6vw}.end-nav{top:2%}.signoff{bottom:2%}
+ :is(#contact-title,.return-title){display:block;top:46%;width:92vw}
+ :is(#contact-title,.return-title) svg,:is(#contact-title,.return-title) svg+svg{display:block;width:min(63vw,48svh)}
+ :is(#contact-title,.return-title) svg+svg{margin:3svh 0 0 auto}
+ .address{font-size:clamp(17px,5.6vw,32px);gap:.12em;top:81%}
+}
+@media(max-height:510px) and (orientation:landscape){
+ .end-nav{top:1%}.signoff{bottom:1%}.address{font-size:clamp(17px,3.2vw,26px);top:80%}
+ .address [role=status]{top:95%}
+}
+@media(max-aspect-ratio:1/1){
+ :is(#contact-title,.return-title){z-index:1}
+ :is(#contact-title,.return-title) svg{filter:drop-shadow(0 2px 6px #000) drop-shadow(0 0 1px #000)}
+}
+@media(max-height:510px) and (orientation:landscape){
+ .address [role=status]{top:88%}
+}

@@ -1,0 +1,36 @@
+.hero .bottom,.hero .micro{color:#151515}
+.hero .micro{justify-content:flex-end;gap:18px}
+.hero .micro .hint{margin-right:auto}
+#about.intro{position:relative;display:block;isolation:isolate;overflow:visible;min-height:100svh;background:#000;color:#fff;padding:0;outline:none}
+#about .sheet{position:relative;width:100%;height:100svh;min-height:360px;overflow:hidden;isolation:isolate}
+#about .statement{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+.sheet .headlines{position:absolute;inset:0;color:#fff}
+.headlines .layout{position:absolute;top:0;bottom:0;left:50%;translate:-50% 0;width:min(100%,205svh)}
+.headlines .portrait{display:none}
+.headlines svg{position:absolute;display:block;height:auto;overflow:visible;fill:currentColor}
+.headlines g{transform-box:fill-box}
+@media(max-aspect-ratio:9/10){
+ .headlines .wide{display:none}
+ .headlines .portrait{display:block;width:min(100%,65svh)}
+}
+@media(prefers-reduced-motion:no-preference){
+ #top.immersive{height:200svh;margin-bottom:-100svh;background:#000}
+ #top.immersive .hero{position:sticky;top:0}
+ #top.immersive+#about{background:transparent;pointer-events:none}
+ #top.immersive .departing :is(header,.bottom,.micro){opacity:var(--ui);transform:translateY(calc(14svh * var(--exit)))}
+ #top.immersive .departing header{transform:translateY(calc(-16svh * var(--exit)))}
+ #top.immersive .departing :is(header,.bottom,.micro):has(:focus-visible){opacity:1;transform:none}
+ #top.immersive .departing #stage{pointer-events:none}
+}
+#about #ink{display:none;position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#top.immersive+#about #ink{display:block}
+#top.immersive .hero.covered{transform:translateY(-110%);pointer-events:none}
+#top.immersive .hero.departing #stage{transform-origin:var(--origin);transform:scale(var(--pull))}
+/* The portrait lockup needs room for the extra baseline on squarer tablets. */
+@media(min-aspect-ratio: 54/100) and (max-aspect-ratio:9/10){
+ .headlines .portrait svg:nth-child(5){margin-top:-3svh}
+ .headlines .portrait svg:nth-child(6){margin-top:-1.5svh}
+ .headlines .portrait svg:nth-child(n+7){margin-top:2.6svh}
+}
+/* Preserve the hint baseline and a keyboard-accessible motion preference. */
+.hero #motion:not(:focus-visible){clip-path:inset(50%);pointer-events:none}

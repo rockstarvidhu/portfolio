@@ -1,0 +1,81 @@
+#rove-info{margin:0;padding:0;inset:0;width:100%;height:100%;max-width:none;max-height:none;border:none;background:#000;color:white;overflow:auto;overscroll-behavior:contain}
+#rove-info::backdrop{background:transparent}
+.arrival{position:relative;isolation:isolate;overflow:hidden;width:100%;height:100%;min-height:360px;background:transparent;--g:6vw}
+.summit{position:absolute;right:0;bottom:0;width:min(58vw,99svh);transform-origin:79.92% 19.83%}
+.summit svg{overflow:visible;display:block;width:100%}
+.story,.labels,.return{position:absolute;left:var(--g)}
+.story{top:48%;translate:0 -50%;width:34%}
+.story .wordmark{width:min(30vw,58svh);margin:0 0 0 -1vw}
+.story svg{display:block;width:100%;filter:grayscale(1) invert(1) contrast(2.7)}
+.story p{margin:clamp(25px,6svh,85px) 0 0;max-width:22em;font:400 clamp(18px,min(1.8vw,3.5svh),40px)/1.24 Arial,sans-serif;letter-spacing:-.044em;text-wrap:pretty}
+.labels{bottom:6%;font:500 clamp(10px,.89vw,16px)/1.4 monospace;text-transform:uppercase;letter-spacing:.04em}
+.return{display:flex;align-items:center;gap:12px;top:4%;min-height:44px;font:500 clamp(16px,1.3vw,24px) Arial,sans-serif;letter-spacing:-.035em;background:none;border:none;color:white;padding:0;cursor:pointer;outline-color:white}
+.return:focus:not(:focus-visible){outline:none}
+.piece.rove .art,.piece.rove h3{cursor:pointer}
+@media(max-aspect-ratio: 11/10){
+ .arrival{min-height:640px}
+ .summit{width:min(92vw,57svh);min-width:min(88vw,345px)}
+ .return{top:1.5%}
+ .story{top:12%;width:88%;translate:none}
+ .story .wordmark{width:min(54vw,25svh);min-width:140px}
+ .story p{margin-top:3.2svh;font-size:clamp(18px,2.6svh,28px);max-width:23em}
+ .labels{top:42%;bottom:auto;font-size:clamp(9px,2.38vw,13px);letter-spacing:0}
+}
+@media(max-aspect-ratio:11/10) and (max-height:720px){
+ .arrival{min-height:660px}.story p{margin-top:15px;font-size:17px}.labels{top:44%}.summit{width:min(88vw,350px)}
+}
+@media(max-height:475px) and (min-aspect-ratio:11/10){
+ .story{top:51%;width:41%}.story p{margin-top:16px;font-size:16px}.labels{font-size:9px}.return{top:1%}
+}
+@media(min-aspect-ratio:11/10){
+ .story{width:32%}
+ .labels{max-width:37%;text-wrap:balance}
+}
+@media(max-aspect-ratio:3/5) and (min-height:721px){
+ .summit{width:min(104vw,53svh);right:-2vw}
+}
+@media(max-height:475px) and (min-aspect-ratio:11/10){
+ .story{width:36%}.labels{bottom:4%}.story p{font-size:clamp(14px,2.4vw,16px)}
+}
+@media(max-height:389px){#work .piece{min-height:360px}}
+/* Use the existing sticky work section for both reveals. */
+#top.immersive~#work .runway{height:431svh}
+#work.crossing{height:361svh}
+#top.immersive~#work.crossing .runway{height:461svh}
+.rove .arrival{position:absolute;inset:0;min-height:0;visibility:hidden;--g:var(--edge);cursor:pointer}
+.rove .art{transform-origin:84.82% 18.92%}
+.rove .credit{pointer-events:none}
+.rove .credit button{pointer-events:auto;white-space:nowrap;min-height:40px}
+.rove .story{top:45%}
+.rove .story .wordmark{margin:0 0 0 -1vw}
+#work .rove .story p{margin-top:4svh}
+.rove .art,.rove .summit{will-change:transform,opacity}
+.rove .story{will-change:transform}
+@media(max-aspect-ratio:11/10){
+ .rove .story{top:12%}
+ .rove .summit{max-width:54svh;min-width:0}
+ #work .rove .story p{margin-top:2svh}
+}
+@media(max-height:500px) and (min-aspect-ratio:11/10){
+ .rove .story{top:46%}.rove .story .wordmark{width:35svh}
+ #work .rove .story p{margin-top:2svh;font-size:14px}
+}
+@media(max-height:600px) and (max-aspect-ratio:11/10){
+ .rove .story{top:13%}.rove .story .wordmark{width:22svh;min-width:0}
+ #work .rove .story p{font-size:clamp(13px,3svh,16px);max-width:60%}
+ .rove .summit{max-width:49svh}
+}
+.closer{min-height:100%;position:relative;display:flex;align-items:center;justify-content:space-evenly;gap:6vw;padding:11svh 6vw 5svh;--g:6vw}
+.closer>div{max-width:35vw}
+.closer small{font:12px monospace;letter-spacing:.04em;text-transform:uppercase}
+.closer h2{font:500 min(5.6vw,11svh)/.95 Arial,sans-serif;letter-spacing:-.07em;margin:.42em 0}
+.closer p{font:400 clamp(17px,1.5vw,28px)/1.32 Arial,sans-serif;letter-spacing:-.035em}
+.closer .context{font-size:14px;margin-top:2em}
+.closer img{display:block;width:min(37vw,37svh);height:auto}
+@media(max-aspect-ratio:1/1){
+ .closer{flex-direction:column;align-items:flex-start;padding:100px 7vw 50px}
+ .closer>div{max-width:100%}.closer h2{font-size:12vw}.closer img{width:min(100%,390px);align-self:center}
+ .closer .return{top:20px}
+}
+.crossing .arrival::after{content:"";position:absolute;inset:0 0 0 auto;width:21%;background:linear-gradient(90deg,transparent,#000);pointer-events:none;opacity:var(--dusk,0)}
+#work .rove .credit button:focus-visible{opacity:1!important;background:#000;outline:2px solid white}
